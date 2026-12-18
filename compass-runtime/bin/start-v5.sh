@@ -16,7 +16,7 @@ export SNOWFLAKE_HOME="${WORK_DIR}/snowflake"
 mkdir -m 700 -p "${SNOWFLAKE_HOME}"
 install -m 600 "${SNOWFLAKE_SECRET_DIR:-/etc/snowflake}"/{config,connections}.toml "${SNOWFLAKE_HOME}/"
 
-echo "[index-short] ${GITHUB_REPO}@${GITHUB_SHA}, table ${SNOWFLAKE_TABLE}, output ${OUTPUT_DIR}"
+echo "[v5] ${GITHUB_REPO}@${GITHUB_SHA}, table ${SNOWFLAKE_TABLE}, output ${OUTPUT_DIR}"
 git init -q "${CODE}"
 git -C "${CODE}" remote add origin "https://github.com/${GITHUB_REPO}.git"
 git -C "${CODE}" fetch -q --depth 1 origin "${GITHUB_SHA}"
@@ -28,5 +28,5 @@ SOURCE="snowflake://ELXFVTR-SG/${SNOWFLAKE_TABLE}"
 make -C "${CODE}/apps/jp-index-short" production \
     ARGS="data.source=${SOURCE} data.dim_source=${SOURCE} input_check.stale_after_days=null output.dir=${OUTPUT_DIR}"
 
-echo "[index-short] summary.json"
+echo "[v5] summary.json"
 cat "${OUTPUT_DIR}"/*/summary.json

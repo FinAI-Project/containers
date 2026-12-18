@@ -41,6 +41,11 @@ jobs:
               - 'compass-runtime/v4.Dockerfile'
               - 'compass-runtime/requirements-v4.txt'
               - 'compass-runtime/bin/*'
+            v5:
+              - 'compass-runtime/v5.Dockerfile'
+              - 'compass-runtime/requirements-v5.txt'
+              - 'compass-runtime/bin/start-v5.sh'
+              - 'compass-runtime/bin/git-credential-helper.py'
 
       - name: Generate Docker build matrix
         id: matrix
@@ -49,6 +54,7 @@ jobs:
           V1_CHANGED: ${{ steps.filter.outputs.v1 }}
           # V3_CHANGED: ${{ steps.filter.outputs.v3 }}
           V4_CHANGED: ${{ steps.filter.outputs.v4 }}
+          V5_CHANGED: ${{ steps.filter.outputs.v5 }}
         run: |
           matrix='{"include":[]}'
 
@@ -62,6 +68,10 @@ jobs:
 
           if [[ "$V4_CHANGED" == "true" ]]; then
             matrix=$(jq -c '.include += [{"tag": "v4"}]' <<< "$matrix")
+          fi
+
+          if [[ "$V5_CHANGED" == "true" ]]; then
+            matrix=$(jq -c '.include += [{"tag": "v5"}]' <<< "$matrix")
           fi
 
           if [[ "$matrix" == '{"include":[]}' ]]; then

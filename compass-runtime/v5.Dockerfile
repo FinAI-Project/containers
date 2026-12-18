@@ -1,6 +1,5 @@
-# jp-index-short production.py (compass-app-jasper apps/jp-index-short); the Job comes from its deploy/job.yaml.
-# Build context: the repo root, for git-credential-helper.py of compass-runtime/bin.
-# devel: the pod builds compass-solver's CUDA backtest library with nvcc.
+# Model 5.0: jp-index-short production.py (compass-app-jasper apps/jp-index-short); the Job comes from its
+# deploy/job.yaml. devel: the pod builds compass-solver's CUDA backtest library with nvcc.
 FROM nvidia/cuda:12.8.1-devel-ubuntu24.04
 
 ARG GIT_COMMIT
@@ -23,17 +22,18 @@ RUN set -e; \
     mkdir -p "${APP_DIR}/bin" /output; \
     chown -R "${APP_USER}:${APP_USER}" "${APP_DIR}" /output;
 
+ENV JOB_MODEL_VERSION="v5"
 ENV VIRTUAL_ENV="${APP_DIR}/.venv"
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
 USER ${APP_USER}
 WORKDIR ${APP_DIR}
-COPY --chown=${APP_USER}:${APP_USER} compass-index-short/requirements.txt ./
-COPY --chown=${APP_USER}:${APP_USER} --chmod=755 compass-runtime/bin/git-credential-helper.py compass-index-short/start.sh bin/
+COPY --chown=${APP_USER}:${APP_USER} requirements-v5.txt ./
+COPY --chown=${APP_USER}:${APP_USER} --chmod=755 bin/git-credential-helper.py bin/start-v5.sh bin/
 RUN set -e; \
     python3.12 -m venv .venv; \
-    pip install --no-cache-dir -r requirements.txt; \
+    pip install --no-cache-dir -r requirements-v5.txt; \
     git config --global credential.helper '/app/bin/git-credential-helper.py'; \
-    git config --global --add safe.directory /app/code;
+    git config --global --add safe.directory /app/work/code;
 
-CMD ["/app/bin/start.sh"]
+CMD ["/app/bin/start-v5.sh"]
