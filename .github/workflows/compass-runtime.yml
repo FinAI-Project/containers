@@ -45,6 +45,10 @@ jobs:
               - 'compass-runtime/v5.Dockerfile'
               - 'compass-runtime/requirements-v5.txt'
               - 'compass-runtime/bin/*'
+            v5-slim:
+              - 'compass-runtime/v5-slim.Dockerfile'
+              - 'compass-runtime/v5-slim/**'
+              - 'compass-runtime/bin/*'
 
       - name: Generate Docker build matrix
         id: matrix
@@ -54,6 +58,7 @@ jobs:
           # V3_CHANGED: ${{ steps.filter.outputs.v3 }}
           V4_CHANGED: ${{ steps.filter.outputs.v4 }}
           V5_CHANGED: ${{ steps.filter.outputs.v5 }}
+          V5_SLIM_CHANGED: ${{ steps.filter.outputs.v5-slim }}
         run: |
           matrix='{"include":[]}'
 
@@ -71,6 +76,10 @@ jobs:
 
           if [[ "$V5_CHANGED" == "true" ]]; then
             matrix=$(jq -c '.include += [{"tag": "v5"}]' <<< "$matrix")
+          fi
+
+          if [[ "$V5_SLIM_CHANGED" == "true" ]]; then
+            matrix=$(jq -c '.include += [{"tag": "v5-slim"}]' <<< "$matrix")
           fi
 
           if [[ "$matrix" == '{"include":[]}' ]]; then
