@@ -44,8 +44,7 @@ jobs:
             v5:
               - 'compass-runtime/v5.Dockerfile'
               - 'compass-runtime/requirements-v5.txt'
-              - 'compass-runtime/bin/start-v5.sh'
-              - 'compass-runtime/bin/git-credential-helper.py'
+              - 'compass-runtime/bin/*'
 
       - name: Generate Docker build matrix
         id: matrix
